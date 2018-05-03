@@ -2,6 +2,6 @@ Welcome to limiao's paper_reading wiki!
 
 This wiki consists of %d parts:
 
-1. NLP papers
+1. [NLP papers](https://github.com/limiao06/paper_reading/wiki/NLP-papers)
 2. SDS papers
 3. other papers
