@@ -1,4 +1,15 @@
 ## Sentence Embedding
+
+### [Supervised Learning of Universal Sentence Representations from Natural Language Inference Data](https://arxiv.org/pdf/1705.02364.pdf)
+介绍及提出了一些句子的编码方式，包括：
+1. 普通的LSTM、GRU、 Bi-LSTM-last(concate last fw and bw state)
+2. Bi-LSTM + max/mean pooling （可能是本文首先提出的？）
+3. self-attention ([Lin et al.,2017](https://arxiv.org/pdf/1703.03130.pdf)): 将LSTM得到的hidden state 经过一层变换作为key, query是待训练参数，使用乘性attention机制，进行self attention， 这里可以使用多个query（企图获取不同的句子信息），最终得到不同的context 然后concat起来。
+4. Hierarchical ConvNet: 借鉴了AdaSent([Zhao et al.,2015](https://arxiv.org/pdf/1504.05070.pdf))的想法，使用多层CNN，每层通过max pooling得到各层的句向量表示然后concat 起来。
+
+实验发现， Bi-LSTM + max pooling 效果最好。 （embedding是4096维，很高）
+
+
 ### [DiSAN: Directional Self-Attention Network for RNN/CNN-Free Language Understanding](https://arxiv.org/pdf/1709.04696.pdf)
 1. 该论文描述了一种基于attention的句子编码方式， 可以看成是LSTM或CNN的替代品，用于有监督学习中对句子进行编码。
 2. 训练速度上会比LSTM有较大优势
