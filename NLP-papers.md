@@ -1,6 +1,6 @@
 ## Sentence Embedding
 
-### [Supervised Learning of Universal Sentence Representations from Natural Language Inference Data](https://arxiv.org/pdf/1705.02364.pdf)
+### 2017.05 [Supervised Learning of Universal Sentence Representations from Natural Language Inference Data](https://arxiv.org/pdf/1705.02364.pdf)
 介绍及提出了一些句子的编码方式，包括：
 1. 普通的LSTM、GRU、 Bi-LSTM-last(concate last fw and bw state)
 2. Bi-LSTM + max/mean pooling （可能是本文首先提出的？）
@@ -10,7 +10,7 @@
 实验发现， Bi-LSTM + max pooling 效果最好。 （embedding是4096维，很高）
 
 
-### [DiSAN: Directional Self-Attention Network for RNN/CNN-Free Language Understanding](https://arxiv.org/pdf/1709.04696.pdf)
+### 2017.09 [DiSAN: Directional Self-Attention Network for RNN/CNN-Free Language Understanding](https://arxiv.org/pdf/1709.04696.pdf)
 1. 该论文描述了一种基于attention的句子编码方式， 可以看成是LSTM或CNN的替代品，用于有监督学习中对句子进行编码。
 2. 训练速度上会比LSTM有较大优势
 3. 具体模型： 
@@ -20,11 +20,26 @@
 最终模型为 forward t2t Self-Attention concate backward t2t self-attention + s2t self attetion, 将一个句子（序列）处理为一个向量
 4. 实验结果看这个方法比LSTM、CNN等模型的性能好一些。
 
-
 Codes: [Github](https://github.com/taoshen58/DiSAN)
 
+### 2018.03 [Universal Sentence Encoder](https://arxiv.org/pdf/1803.11175.pdf)
+论文介绍了两种sentence embedding方法， 主要用于迁移学习。
+####两种方法为：
+1. [Transformer](https://arxiv.org/pdf/1706.03762.pdf): 基于"Attention is all you need"论文，使用self-attention的方式对输入句子进行编码，编码得到的各个位置（词）的向量相加得到句子的句向量
+2. [Deep Averaging Network (DAN)](http://www.anthology.aclweb.org/P/P15/P15-1162.pdf): 将句子中的所有词和bigram的embedding相加， 然后通过DNN得到最终句子的向量表示
+
+#### 训练方法为：
+1. 基于无监督的方法，即[skip-thought](http://papers.nips.cc/paper/5950-skip-thought-vectors.pdf)
+2. 基于conversation system的方法
+3. 基于一些分类任务
+
+### 一些结论：
+1. Transformer的结果总体上略好于DAN，但是DAN也很不错，由于DAN的计算复杂度较低，在综合考虑计算能力和性能时也很有优势
+2. 基于句子的transfer learning性能要好于基于word的transfer learning， 二者一同使用性能会更好
+3. transfer learning 在数据量较少时效果比较明显，数据很多的化就不太明显了
+
 ## Misc
-### [ETH-DS3Lab at SemEval-2018 Task 7: Effectively Combining Recurrent and Convolutional Neural Networks for Relation Classification and Extraction](https://arxiv.org/pdf/1804.02042.pdf)
+### 2018.04 [ETH-DS3Lab at SemEval-2018 Task 7: Effectively Combining Recurrent and Convolutional Neural Networks for Relation Classification and Extraction](https://arxiv.org/pdf/1804.02042.pdf)
 该论文描述了“SemEval-2018 Task 7”的冠军系统， 有非常详细的各种优化方式，包括数据集的处理、数据扩充、超参数调整、使用upsample和weighted cross entropy处理imbalance数据等方法，工作非常扎实，有很好的参考意义。
 下面是一些有用的结论：
 1. 至少在该任务上，upsampling和weighted cross entropy对处理imbalance数据比较有效
