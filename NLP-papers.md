@@ -33,7 +33,7 @@ Codes: [Github](https://github.com/taoshen58/DiSAN)
 2. 基于conversation system的方法
 3. 基于一些分类任务
 
-### 一些结论：
+#### 一些结论：
 1. Transformer的结果总体上略好于DAN，但是DAN也很不错，由于DAN的计算复杂度较低，在综合考虑计算能力和性能时也很有优势
 2. 基于句子的transfer learning性能要好于基于word的transfer learning， 二者一同使用性能会更好
 3. transfer learning 在数据量较少时效果比较明显，数据很多的化就不太明显了
