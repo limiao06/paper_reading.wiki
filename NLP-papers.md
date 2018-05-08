@@ -29,7 +29,7 @@ Codes: [Github](https://github.com/taoshen58/DiSAN)
 2. [Deep Averaging Network (DAN)](http://www.anthology.aclweb.org/P/P15/P15-1162.pdf): 将句子中的所有词和bigram的embedding相加， 然后通过DNN得到最终句子的向量表示
 
 #### 训练方法为：
-1. 基于无监督的方法，即[skip-thought](http://papers.nips.cc/paper/5950-skip-thought-vectors.pdf)
+1. 基于无监督的方法，即[skip-thought](http://papers.nips.cc/paper/5950-skip-thought-vectors.pdf)（在一段文本中，使用某个句子预测前一个句子和后一个句子）
 2. 基于conversation system的方法
 3. 基于一些分类任务
 
