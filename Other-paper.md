@@ -1,6 +1,6 @@
 ## machine learning
 
-### [Ad Click Prediction: a View from the Trenches](http://www.eecs.tufts.edu/%7Edsculley/papers/ad-click-prediction.pdf)
+### KDD2013 [Ad Click Prediction: a View from the Trenches](http://www.eecs.tufts.edu/%7Edsculley/papers/ad-click-prediction.pdf)
 
 1. 介绍了一种分类算法： FTRL-Proximal， 可以看成是为logistic regression设计的一种优化的学习方法，可以使得学习到的模型有比较好的稀疏性。（仅仅在目标函数上引入l1 norm， 然后使用online sgd优化并不能取得比较好的稀疏模型）
 
