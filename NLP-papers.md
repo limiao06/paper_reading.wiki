@@ -24,7 +24,8 @@ Codes: [Github](https://github.com/taoshen58/DiSAN)
 
 ### 2018.03 [Universal Sentence Encoder](https://arxiv.org/pdf/1803.11175.pdf)
 论文介绍了两种sentence embedding方法， 主要用于迁移学习。
-####两种方法为：
+
+#### 两种方法为：
 1. [Transformer](https://arxiv.org/pdf/1706.03762.pdf): 基于"Attention is all you need"论文，使用self-attention的方式对输入句子进行编码，编码得到的各个位置（词）的向量相加得到句子的句向量
 2. [Deep Averaging Network (DAN)](http://www.anthology.aclweb.org/P/P15/P15-1162.pdf): 将句子中的所有词和bigram的embedding相加， 然后通过DNN得到最终句子的向量表示
 
