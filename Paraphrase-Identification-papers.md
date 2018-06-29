@@ -7,5 +7,10 @@
 * * MITRE: 使用了多个模型，最后ensemble
 
 ### 2. [Baseline Needs More Love: On Simple Word-Embedding-Based Models and Associated Pooling Mechanisms](https://arxiv.org/pdf/1805.09843.pdf)
-
+* 本文介绍了一中word embedding + pooling的baseline， 提出这个baseline 在很多NLP 任务上取得了很好的性能，并且提出一些任务（比如PI任务）对于词序并没有太大的需求。
+* 本文的word embedding的使用方式有两种，一是finetune embedding, 而是在embedding后加入一层Linear， 然后finetune Linear层。
+* 一些结论：
+* * SWEB 对于长文本（100个词以上）的问题效果比较好， 而 LSTM CNN对于短文本效果比较好；
+* * 对于情感分析这种任务，词序信息比较重要，LSTM CNN的效果会更好
+* * 对于句子对比较任务， SWEB就很好了。
 
