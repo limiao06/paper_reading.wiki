@@ -22,6 +22,29 @@
 
 Codes: [Github](https://github.com/taoshen58/DiSAN)
 
+### 2018.01 [Universal Language Model Fine-tuning for Text Classification](https://arxiv.org/pdf/1801.06146.pdf)
+* ULMFiT: 提出了一种基于语言模型的预训练方法，得到句子的向量表示用于句子分类问题
+
+#### 分为三步：
+1. 在一个大的集合上预训练一个general 的LM
+2. 在特定任务上进行LM finetune
+3. finetune classifer
+
+#### 一些细节
+* general LM: [AWD-LSTM](https://arxiv.org/pdf/1708.02182.pdf) embedding size=400, 3层， 1150 hidden activations per layer, BPTT batch size=70, dropout: linear layers:0.4, RNN layers: 0.3, input embedding layers: 0.4, embedding layers: 0.05, weight dropout for RNN hidden-to-hidden: 0.5; Adam:beta_1=0.7(not 0.9); batch size=64, base lr=0.004 for finetune LM, base lr=0.01 for finetune classifier.
+
+* LM finetune： 
+1. Discriminative fine-tuning: 不同层使用不同的学习率， 经验方法： 首先只finetune最高层，找到一个比较好的学习率，然后下面每一层的学习率是上一层的1/2.6。 从高到底，学习率递减。 这里使用的优化方法是SGD？
+2. Slanted triangular learning rates: 这里认为固定学习率或者学习率递减都不是好办法， 这里提出了一个三角形的学习率变化曲线，先线性增加学习率，再线性降低学习率，希望可以使参数快速到达一个合理的区域，然后在细微调整参数。 具体公式见论文， 经验设置为cut_frac=0.1, ratio=32, and η_max=0.01
+* Target task classifier finetune
+1. 网络结构： concat pooling([h_T, maxpool(H), meanpool(H)]) + 2 linear blocks (batch normalization + dropout + ReLU) + output layer + softmax
+2. Gradual unfreezing: 直接finetune 所有层，有可能造成catastrophic forgetting， 训练方法是先unfreeze 最后一层进行训练， 然后解冻下一层进行训练，直到解冻所有层。 有些类似[chain-thaw](https://arxiv.org/pdf/1708.00524.pdf), 区别是并不是每次只训练一层，而是每次加入一层进行训练
+3. BPTT for Text Classification: 这部分得看下具体实现代码，没有完全理解
+4. Bidirectional language model: 这里训练了forward 和backward 两个LM， 每个LM训练不同的classifier， 然后两个classifier ensemble 预测。
+
+
+
+
 ### 2018.02 [Deep contextualized word representations](https://arxiv.org/pdf/1802.05365.pdf)
 * ELMo: 一种新的得到 word embedding的方法， 通过句子的上下文得到某个词的embedding，所以说是contextualized。
 * 本文是NAACL-HLT 2018的best paper.
