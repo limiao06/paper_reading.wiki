@@ -23,7 +23,8 @@
 Codes: [Github](https://github.com/taoshen58/DiSAN)
 
 ### 2018.02 [Deep contextualized word representations](https://arxiv.org/pdf/1802.05365.pdf)
-
+* ELMo: 一种新的得到 word embedding的方法， 通过句子的上下文得到某个词的embedding，所以说是contextualized。
+* 本文是NAACL-HLT 2018的best paper.
 * Higher-level 的LSTM states可以捕获上下文相关的词义信息（例如可以用于做word sense disambiguation tasks），而low-level的LSTM states可以捕获句法（syntax）层次的信息，比如可以做POS任务
 
 #### 结构
