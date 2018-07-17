@@ -22,6 +22,19 @@
 
 Codes: [Github](https://github.com/taoshen58/DiSAN)
 
+### 2018.02 [Deep contextualized word representations](https://arxiv.org/pdf/1802.05365.pdf)
+
+* Higher-level 的LSTM states可以捕获上下文相关的词义信息（例如可以用于做word sense disambiguation tasks），而low-level的LSTM states可以捕获句法（syntax）层次的信息，比如可以做POS任务
+
+#### 结构
+1. BiLM:  多层双向语言模型，最高层用于预测下一个时刻的word，前向语言模型和后向语言模型共享word embedding层和softmax output层
+2. ELMo： L层双向语言模型对于某个位置的词，可以产生2L+1个向量表示，包括word_embedding 和 每层两个方向的LSTM states, ELMo使用task specific linear combination来生成这个位置的词向量表示， 其中参数包含权重向量和缩放因子
+3. 如何在有监督任务中使用： 两种方式，一是和word embedding concat 以后使用， 而是在输出层和 ht concat 后使用， 经验表明，加入中等强度的dropout和l2 norm会有帮助
+4. 双向语言模型结构： 1）2层的BiLSTM (4096 units，两层间使用residual连接) 然后 linear project to 512 dim,), 2) 2048 character n-gram convolutional filters + 2个high way层， 然后linear project to 512 dim。
+
+
+[Codes](https://allennlp.org/elmo): 
+
 ### 2018.03 [Universal Sentence Encoder](https://arxiv.org/pdf/1803.11175.pdf)
 论文介绍了两种sentence embedding方法， 主要用于迁移学习。
 
