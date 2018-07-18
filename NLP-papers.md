@@ -33,6 +33,12 @@ Codes: [Github](https://github.com/taoshen58/DiSAN)
 #### 一些细节
 * general LM: [AWD-LSTM](https://arxiv.org/pdf/1708.02182.pdf) embedding size=400, 3层， 1150 hidden activations per layer, BPTT batch size=70, dropout: linear layers:0.4, RNN layers: 0.3, input embedding layers: 0.4, embedding layers: 0.05, weight dropout for RNN hidden-to-hidden: 0.5; Adam:beta_1=0.7(not 0.9); batch size=64, base lr=0.004 for finetune LM, base lr=0.01 for finetune classifier.
 
+* LSTM中的dropout, [代码](https://github.com/fastai/fastai/blob/master/fastai/lm_rnn.py):
+1. embedding layer droput: EmbeddingDropout（0.05 or 0.1）: 对于一个input batch， 随机选择一些词， 把这个batch中所有句子的这些词都设为0， 使得经过为embedding后，这些词的embedding 向量是0向量
+2. input layer dropout: LockedDropout (0.4): 经过embedding后， 对 seq_len*batch_size*embedding_size这个矩阵进行dropout， 之所以叫Lock，是在时序维度进行了固定， 即只生成了一个dropout矩阵（batch_size*embedding_size），然后在时间维度上重复seq_len份，作为最终的dropout mask， 这中方式对于处理RNN这类的时序输入比较有效[Gal & Ghahramani(2016)](https://arxiv.org/pdf/1512.05287.pdf)。
+3. RNN layers dropout: LockdedDropout(0.3): 在多层RNN之间， 前一层的output 经过dropout 作为后一层的输入， dropout 也使用上述 LockedDropout的方式
+4. weight dropout for RNN hidden2hidden: WeightDrop(0.5): 是将LSTM（或者各种RNN变种中） 与h_{t-1}有关的参数矩阵的参数进行dropout, 以防止recurrent连接可能导致的overfitting， 与LockedDropout类似，在不同时刻的dropout值保持一致。
+
 * LM finetune： 
 1. Discriminative fine-tuning: 不同层使用不同的学习率， 经验方法： 首先只finetune最高层，找到一个比较好的学习率，然后下面每一层的学习率是上一层的1/2.6。 从高到底，学习率递减。 这里使用的优化方法是SGD？
 2. Slanted triangular learning rates: 这里认为固定学习率或者学习率递减都不是好办法， 这里提出了一个三角形的学习率变化曲线，先线性增加学习率，再线性降低学习率，希望可以使参数快速到达一个合理的区域，然后在细微调整参数。 具体公式见论文， 经验设置为cut_frac=0.1, ratio=32, and η_max=0.01
