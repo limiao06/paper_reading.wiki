@@ -1,0 +1,35 @@
+## 2019.09[Neural Approaches to Conversational AI](https://arxiv.org/pdf/1809.08267.pdf)
+一篇综述性文章
+
+### 第三章: QA and MRC
+#### 3.1 知识库
+通常由三元组组成，因此就构成了一个图，也叫做knowledge graph
+
+#### 3.2 Semantic Parsing
+（KB-QA state of the art的符号化方法） 将问题转换为语义表示形式，然后在知识图谱上进行查询。
+问题：
+* 1）如何将知识库中的实体、关系和自然语言句子中的实体、关系对应起来（考虑到自然语言的同义现象）
+* 2）搜索复杂度较高： 特别是搜索复杂问题的queries时，存在多种可能的关系和路径，这个问题被成为MSR(multi-step reasoning)问题，3.4节中会介绍相关方法。
+
+#### 3.3 Embedding-based 方法
+* 这类方法只是解决KBC(Knowledge Base Completion)任务，即判断一个三元组是否可以被知识库推导出来
+* 将知识库中的实体和关系都映射到向量空间，使用bilinear model来描述三元组的分数。
+
+#### 3.4 Multi-Step Reasoning on KB 方法
+* 符号化方法： The Path Ranking Algorithm (PRA) 需要的话可以看参考文献， 可能是使用某种方法，为relation r找到一些可能的关系路径？
+* 神经网络方法： 有IRN， Neural LP等方法。 IRN由encoder, decoder, shared memory 和 controller组成。
+* * encoder: 给定query (s,r,?), encoding 将s和r分别编码，然后拼接得到controller的初始状态s_o
+* * Shared Memory: 有一组向量构成，每个向量表示一类关系或者实体，向量的相似关系表达了语义上概念的相似性
+* * Controller： 一个类似attention RNN decoder的模块，不断访问Shared Memory
+* * decoder: 在controller推理了一段时间后，使用controller的输出产生输出
+* RL方法： 把MSR过程建模成为一个MDP （S, A, R, P） query q = (e_0,r,?) e_0表示初始节点 这里只是会把S用向量化的方式表示，这个推理过程会显式的在KB图中进行探索。
+* * S: states， s_t 包含了t时刻之前所有到达过的节点， 选择过的action， 以及初始的query q， 这里的状态通常是向量化表示的，比如通过一个RNN
+* * A: actions, 包含两类操作： 1）选择一个边，然后移动到下一个节点； 2）终止推理过程，使用当前节点作为答案返回
+* * T: 转移矩阵， 这里是确定性的转移矩阵，对于某个节点，其所有的边以及选择每个边的奖励都是确定的
+* * R: Rewards, 只有终止推理且答案正确奖励是1，其余都是0
+* * Policy Networks: 策略由一个神经网络建模，使用REINFORCE方法进行训练， 为了解决奖励稀疏的问题（只有最终时刻有1）， 可以使用Monte Carlo Tree Search的方法来多选择有正面奖励的路径。
+#### 3.5 Conversational KB-QA: 
+属于面向任务的对话系统了， 这里提到了两个数据集 **SQA 和 CSQA**， 可以关注一下。
+
+#### 3.6 Machine reading for Text-QA: 
+本节主要介绍了阅读理解的一些数据集， 其中中文的有DuReader
