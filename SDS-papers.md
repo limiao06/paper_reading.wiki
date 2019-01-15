@@ -1,4 +1,4 @@
-## 2019.09[Neural Approaches to Conversational AI](https://arxiv.org/pdf/1809.08267.pdf)
+## 2019.09 [Neural Approaches to Conversational AI](https://arxiv.org/pdf/1809.08267.pdf)
 一篇综述性文章
 
 ### 第三章: QA and MRC
@@ -28,8 +28,20 @@
 * * T: 转移矩阵， 这里是确定性的转移矩阵，对于某个节点，其所有的边以及选择每个边的奖励都是确定的
 * * R: Rewards, 只有终止推理且答案正确奖励是1，其余都是0
 * * Policy Networks: 策略由一个神经网络建模，使用REINFORCE方法进行训练， 为了解决奖励稀疏的问题（只有最终时刻有1）， 可以使用Monte Carlo Tree Search的方法来多选择有正面奖励的路径。
+
 #### 3.5 Conversational KB-QA: 
 属于面向任务的对话系统了， 这里提到了两个数据集 **SQA 和 CSQA**， 可以关注一下。
 
 #### 3.6 Machine reading for Text-QA: 
 本节主要介绍了阅读理解的一些数据集， 其中中文的有DuReader
+
+#### 3.7 Neural MRC Models
+目前的state-of-the-art的模型基本上都由以下几个部分构成
+* Lexicon Embedding Layer: pretrained word embedding, 以及其他特征，比如字特征、 POS特征、 命名实体特征等， 有些还有匹配特征等
+* Contextual Embedding Layer: ELMo or Bert
+* Attention Layer: 通常是将query 信息通过attention 的方式引入到passage中， 得到所谓的question-aware representation Passage
+* Reasoning: 有单步reasoning 和 多步 reasoning 两种
+
+#### 3.8 Conversational Text-QA Agents
+在MRC基础上的多轮扩展， 目前的数据集有 **CoQA**, **QuAC**等
+
