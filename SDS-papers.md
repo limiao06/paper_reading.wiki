@@ -67,3 +67,24 @@
 有两类用户：
 * 一类是雇佣的用户，在给定的任务上进行测试，可以直接进行对话测试成功率等指标，也可以对比几个系统。这种测试方法比较昂贵，而且由于测试数目较少，可能结论不具有统计可信度。
 * 另一类是真实的用户，有真实任务需求的用户，其评估结果更加可信，有一些Online/offline的评估技术，比如A/B-testing, conterfactual estimation？ 但是有一个风险是给用户体验会有负面的影响
+
+##### 4.2.4 其他评估技术
+提到一个self-play 技术（[Shah et al.2018](http://bingliu.me/papers/NAACL2018_bootstrapping-neural-conversational.pdf)）， 利用模拟用户和基于规则的对话系统，在dialog act层面生成对话，然后通过模板自动的将dialog act转化为自然语言，再利用crowed-sourcing，重写自然语言句子，使其自然度和多样性更好，以此来生成对话数据。 在次对话数据基础上，训练End-2-End的对话系统，然后再通过RL的方法，进行后续优化。 论文公布了两个[数据集](https://github.com/google-research-datasets/simulated-dialogue), 可以关注。
+
+#### 4.3 NLU 和 DST
+
+##### 4.3.1 NLU
+* NLU 模块将user utterance作为输入，然后进行三个任务： 领域检测（domain detection）， 意图确定(intent determination) 和 slot tagging。 前两个任务是分类任务，而后一个任务是序列标注任务。 一般可以用biLSTM等网络来解决
+* 有时，单独理解当前的utterance可能容易出现歧义性，或缺乏足够的信息，因此可以考虑利用过去的对话历史信息来帮助当前句子的理解。 本文介绍了两种方法： 
+* * 1） [Hori et al. 2015](https://www.merl.com/publications/docs/TR2015-134.pdf): 利用LSTM编码所有的对话历史，（前一个句子的最终状态，作为当前句子的初始状态）， 为了区分用户和系统， 使用了两套不同参数的LSTM
+* * 2) [Chen et al. 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/06/IS16_ContextualSLU.pdf): 利用memory network 编码历史信息
+
+此外，还可以使用multi-task learning的方式 jointly 解决上述三个问题， 或者是跨领域的学习， 以及如果做到 zero-shot learning， **可以参考文章中这部分的参考文献**。
+
+##### 4.3.2 DST
+这里涉及到对话状态的定义及跟踪方法。
+* 有些人提出使用更加紧凑的binary表示方法， 
+* [Mrksic et al. 2017](http://aclweb.org/anthology/P17-1163): 提出了一种Neural Belief Tracking方法， 可以解决slot value并没有直接出现在utterance中的情况，比如使用的同义词。
+* [Ren et al. 2018](https://arxiv.org/pdf/1810.09587.pdf): 提出了一种新的状态跟踪算法， 模型的参数和slot-value的数目无关， 利用pretrained word vectors表示 语义词典， 在对话中的某个时刻，为每个slot 维护一个定长的向量表示， 然后跟slot的候选values 计算相似度
+* [Lei et al. 2018](http://aclweb.org/anthology/P18-1133): 提出了一种利用text span来表示对话状态，进而进行DST及后续对话的方法。 论文中使用了两个数据集： [CamRest676](https://www.repository.cam.ac.uk/handle/1810/260970) (包含数据库，其中有110个餐馆， ) 和 [KVRET](https://nlp.stanford.edu/blog/a-new-multi-turn-multi-domain-task-oriented-dialogue-dataset/) **可以研究下这篇文章的评估方法！！！**
+
