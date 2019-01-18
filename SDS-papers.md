@@ -86,5 +86,5 @@
 * 有些人提出使用更加紧凑的binary表示方法， 
 * [Mrksic et al. 2017](http://aclweb.org/anthology/P17-1163): 提出了一种Neural Belief Tracking方法， 可以解决slot value并没有直接出现在utterance中的情况，比如使用的同义词。
 * [Ren et al. 2018](https://arxiv.org/pdf/1810.09587.pdf): 提出了一种新的状态跟踪算法， 模型的参数和slot-value的数目无关， 利用pretrained word vectors表示 语义词典， 在对话中的某个时刻，为每个slot 维护一个定长的向量表示， 然后跟slot的候选values 计算相似度
-* [Lei et al. 2018](http://aclweb.org/anthology/P18-1133): 提出了一种利用text span来表示对话状态，进而进行DST及后续对话的方法。 论文中使用了两个数据集： [CamRest676](https://www.repository.cam.ac.uk/handle/1810/260970) (包含数据库，其中有110个餐馆， ) 和 [KVRET](https://nlp.stanford.edu/blog/a-new-multi-turn-multi-domain-task-oriented-dialogue-dataset/) **可以研究下这篇文章的评估方法！！！**
+* [Lei et al. 2018](http://aclweb.org/anthology/P18-1133): 提出了一种利用text span来表示对话状态，进而进行DST及后续对话的方法。 论文中使用了两个数据集： [CamRest676](https://www.repository.cam.ac.uk/handle/1810/260970) (包含数据库，其中有110个餐馆， ) 和 [KVRET](https://nlp.stanford.edu/blog/a-new-multi-turn-multi-domain-task-oriented-dialogue-dataset/) **可以研究下这篇文章的评估方法！！！ 这篇文章有[代码实现](https://github.com/WING-NUS/sequicity) 值得精读**
 
