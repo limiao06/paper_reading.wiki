@@ -88,3 +88,14 @@
 * [Ren et al. 2018](https://arxiv.org/pdf/1810.09587.pdf): 提出了一种新的状态跟踪算法， 模型的参数和slot-value的数目无关， 利用pretrained word vectors表示 语义词典， 在对话中的某个时刻，为每个slot 维护一个定长的向量表示， 然后跟slot的候选values 计算相似度
 * [Lei et al. 2018](http://aclweb.org/anthology/P18-1133): 提出了一种利用text span来表示对话状态，进而进行DST及后续对话的方法。 论文中使用了两个数据集： [CamRest676](https://www.repository.cam.ac.uk/handle/1810/260970) (包含数据库，其中有110个餐馆， ) 和 [KVRET](https://nlp.stanford.edu/blog/a-new-multi-turn-multi-domain-task-oriented-dialogue-dataset/) **可以研究下这篇文章的评估方法！！！ 这篇文章有[代码实现](https://github.com/WING-NUS/sequicity) 值得精读**
 
+#### 4.4 Dialogue Policy Learning
+重点关注基于强化学习的策略优化
+##### 4.4.1 Deep RL for Policy Optimization
+* 模型： 结构、训练和推理：以DQN的结构为例，
+* * DQN的输入的当前的对话状态，可以手工确定一些当前对话状态的特征，包括1）前一个用户操作涉及的dialog act，slot value的one-hot表示；2）前一个系统操作涉及的dialog act，slot value的one-hot表示；3）对话历史中涉及的slot-value的向量表示（基于DST模块的输出）4）当前的对话轮数；5）满足slot-value constraints的数据库项数目等。 
+* * DQN的输出是一个向量，与系统的dialog act和slot相关。
+* * DQN可以使用MLP建模， DQN就是利用深层神经网络来近似Q函数。
+* * 可以使用DQN的训练方式进行训练（利用贝尔曼方程和experience replay）
+* Warm-start Policy: 直接从零开始学习一个好的策略通常需要非常多的数据，为了加速训练过程，通常可以使用一个还不错的策略作为初始化策略。 如果有一批专家指导下生成的对话数据，可以使用有监督学习的方法得到一个初始策略；或者使用基于规则的系统生成一些对话数据，将这些数据填充到experience replay buffer中。
+* 其他方法： 在次基础上，可以有很多改进方法，比如不是使用标准的MLP来模拟Q函数，而是利用Bayesian版本来更进行加有效的exploration，或者使用RNN建模对话历史，而不是使用专家设计的对话状态； 
+* * [(chen et al. 2018)](http://aclweb.org/anthology/C18-1107)使用graph neural networks对Q函数进行建模，图中的nodes与领域中的slot相关，也得到了不错的效果。 **这篇文章可以关注一下** ，利用开源工具包PyDial([论文](https://arxiv.org/pdf/1711.11023.pdf)， [代码](http://www.camdial.org/pydial/benchmarks/)), 可以进行对话策略的对比，该工具包集成了领域无关的对话模块、模拟用户、模拟识别错误等。
