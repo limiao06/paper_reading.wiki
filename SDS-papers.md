@@ -98,8 +98,9 @@
 * * DQN可以使用MLP建模， DQN就是利用深层神经网络来近似Q函数。
 * * 可以使用DQN的训练方式进行训练（利用贝尔曼方程和experience replay）
 * Warm-start Policy: 直接从零开始学习一个好的策略通常需要非常多的数据，为了加速训练过程，通常可以使用一个还不错的策略作为初始化策略。 如果有一批专家指导下生成的对话数据，可以使用有监督学习的方法得到一个初始策略；或者使用基于规则的系统生成一些对话数据，将这些数据填充到experience replay buffer中。
-* 其他方法： 在次基础上，可以有很多改进方法，比如不是使用标准的MLP来模拟Q函数，而是利用Bayesian版本来更进行加有效的exploration，或者使用RNN建模对话历史，而不是使用专家设计的对话状态； 
+* 其他方法： 在次基础上，可以有很多改进方法，比如不是使用标准的MLP来模拟Q函数，而是利用Bayesian版本来更进行加有效的exploration，或者使用RNN建模对话历史，而不是使用专家设计的对话状态；
 * * [(chen et al. 2018)](http://aclweb.org/anthology/C18-1107)使用graph neural networks对Q函数进行建模，图中的nodes与领域中的slot相关，也得到了不错的效果。 **这篇文章可以关注一下** ，利用开源工具包PyDial([论文](https://arxiv.org/pdf/1711.11023.pdf)， [代码](http://www.camdial.org/pydial/benchmarks/)), 可以进行对话策略的对比，该工具包集成了领域无关的对话模块、模拟用户、模拟识别错误等。
+* * 也可以使用policy gradient的方法代替value function-based 方法。
 
 ##### 4.4.2 Efficient Exploration and Domain Extension
 在强化学习中，通常面临exploitation和exploration的trade off，那么，如何更加有效的进行exploration呢？
