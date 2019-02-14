@@ -106,3 +106,23 @@
 在强化学习中，通常面临exploitation和exploration的trade off，那么，如何更加有效的进行exploration呢？
 * [Lipton et al. 2018](https://arxiv.org/pdf/1608.05081.pdf) 提出了一个BBQ network，与DQN非常类似，只是额外维护了网络参数W=(w1,w2,...,wd)的一个后延分布，假设每个w满足一个高斯分布，需要维护高斯分布的均值和方差，当选择action的时候，根据这一组高斯分布产生一个新的W'，然后选择在W'这个参数取值下，得分最高的action，就完成了exploration，相当于某个参数的方差越大，越可能在这个参数上进行exploration。具体更新高斯分布参数的方法可以参考论文，通过最小化变分自由能进行优化。
 * 对于面向任务的对话系统，通常也需要不断的扩充intents和slots来扩展系统的功能，通常被成为domain extension，如何解决这个问题也是一个方向。如果domain entension和exploration结合起来，就更加复杂了。
+
+##### 4.4.3 Composite-task dialogues
+某个复杂任务由一组子任务构成，而且子任务之前还存在一些slot constraint，使得每个子任务不能独立的解决。**感兴趣可以参考下这部分的参考文献。**
+
+##### 4.4.4 Multi-domain dialogues
+也是涉及多个领域多个任务，与Composite-task dialogues的区别在于，多个任务之间是独立的。这里的重点在于如何可以学习到一个复用性比较强的策略，来处理各个领域（例如一些参数在多个领域之间可以共享）， **感兴趣可以关注这部分介绍的参考文献**
+
+##### 4.4.5 Integration of Planning and Learning
+最理想的通过强化学习的方法学习对话策略的方式是系统通过与真实用户(real user)的对话进行学习，但是这个成本太高了；
+因此目前的方法是使用模拟用户与系统进行对话，但是模拟用户并不能真实的反映真实用户的行为；因此如何结合真实用户和模拟用户是一个研究方向。
+这里提到了几种方法：
+* Peng et al. 2018: 将训练过程分成了三个部分：1） direct RL：与真实用户交互中进行学习； 2）world model learning：根据1)中产生的数据优化模拟用户模型；3）planning：与模拟用户交互中学习
+* Su et al. 2018b：将GAN的思路引进来，引入了一个discriminator来区分模拟用户和真实用户，当模拟用户产生的某个对话骗了discirminator时，才使用这个模拟对话进行RL学习
+
+##### 4.4.6 Reward Function Learning
+在强化学习的框架下，reward function非常重要，即使在真人对话中，要求用户在对话结束后提供明确的反馈也是不太方便的。这里提出了一些方法：
+* Su et al. 2015: 通过标注数据，训练一个评估对话成功率的网络，根据这个网络的输出，作为reward
+* Su et al. 2018a: 使用基于Guassian processes的active learning方式，在于真人的交互中同时学习reward function和policy
+* Ultes et al. 2017ab: 指出对话成功只是描述对话策略的一个方面，提出了一些方法来平衡多种评估指标
+* Liu and Lane 2018：利用GAN的思路，利用一个Discriminator来区分对话是由真人产生的还是策略产生的，将Discriminator的输出作为reward来优化对话策略。
