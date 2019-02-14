@@ -90,6 +90,7 @@
 
 #### 4.4 Dialogue Policy Learning
 重点关注基于强化学习的策略优化
+
 ##### 4.4.1 Deep RL for Policy Optimization
 * 模型： 结构、训练和推理：以DQN的结构为例，
 * * DQN的输入的当前的对话状态，可以手工确定一些当前对话状态的特征，包括1）前一个用户操作涉及的dialog act，slot value的one-hot表示；2）前一个系统操作涉及的dialog act，slot value的one-hot表示；3）对话历史中涉及的slot-value的向量表示（基于DST模块的输出）4）当前的对话轮数；5）满足slot-value constraints的数据库项数目等。 
@@ -99,3 +100,8 @@
 * Warm-start Policy: 直接从零开始学习一个好的策略通常需要非常多的数据，为了加速训练过程，通常可以使用一个还不错的策略作为初始化策略。 如果有一批专家指导下生成的对话数据，可以使用有监督学习的方法得到一个初始策略；或者使用基于规则的系统生成一些对话数据，将这些数据填充到experience replay buffer中。
 * 其他方法： 在次基础上，可以有很多改进方法，比如不是使用标准的MLP来模拟Q函数，而是利用Bayesian版本来更进行加有效的exploration，或者使用RNN建模对话历史，而不是使用专家设计的对话状态； 
 * * [(chen et al. 2018)](http://aclweb.org/anthology/C18-1107)使用graph neural networks对Q函数进行建模，图中的nodes与领域中的slot相关，也得到了不错的效果。 **这篇文章可以关注一下** ，利用开源工具包PyDial([论文](https://arxiv.org/pdf/1711.11023.pdf)， [代码](http://www.camdial.org/pydial/benchmarks/)), 可以进行对话策略的对比，该工具包集成了领域无关的对话模块、模拟用户、模拟识别错误等。
+
+##### 4.4.2 Efficient Exploration and Domain Extension
+在强化学习中，通常面临exploitation和exploration的trade off，那么，如何更加有效的进行exploration呢？
+* [Lipton et al. 2018](https://arxiv.org/pdf/1608.05081.pdf) 提出了一个BBQ network，与DQN非常类似，只是额外维护了网络参数W=(w1,w2,...,wd)的一个后延分布，假设每个w满足一个高斯分布，需要维护高斯分布的均值和方差，当选择action的时候，根据这一组高斯分布产生一个新的W'，然后选择在W'这个参数取值下，得分最高的action，就完成了exploration，相当于某个参数的方差越大，越可能在这个参数上进行exploration。具体更新高斯分布参数的方法可以参考论文，通过最小化变分自由能进行优化。
+* 对于面向任务的对话系统，通常也需要不断的扩充intents和slots来扩展系统的功能，通常被成为domain extension，如何解决这个问题也是一个方向。如果domain entension和exploration结合起来，就更加复杂了。
