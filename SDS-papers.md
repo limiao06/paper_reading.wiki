@@ -126,3 +126,16 @@
 * Su et al. 2018a: 使用基于Guassian processes的active learning方式，在于真人的交互中同时学习reward function和policy
 * Ultes et al. 2017ab: 指出对话成功只是描述对话策略的一个方面，提出了一些方法来平衡多种评估指标
 * Liu and Lane 2018：利用GAN的思路，利用一个Discriminator来区分对话是由真人产生的还是策略产生的，将Discriminator的输出作为reward来优化对话策略。
+
+#### 4.5 Natural Language Generation
+传统的方法是基于规则或者模板的，这里也介绍了一些基于语料库的方法，感兴趣可以看一下。
+
+#### 4.6 End-to-end Learning
+在对话系统领域，传统的方法是分开优化各个模块，这样有好处，但是也有问题，这样构成的系统非常复杂，在某个模块上取得的提升在整体上带来的提升并不明显。因此，有学者考虑使用End-to-end learning的方法优化整个对话系统。通常，有两种构建end2end对话系统的方法：
+* Supervised Learning:
+* Reinforcement Learning:
+本节介绍了几篇论文，感兴趣可以具体看一下。
+
+#### 4.7 Further Remarks
+* Beyond Slot-filling Dialogues: 面向任务的对话不仅限于slot-filling这种形式，有很多其他形式的对话，比如多模态的、谈判性质的、多玩家的等等；
+* Weaker Learning Signals: 有时候可能不是那么容易获得label 或者 reward 信号，简单的比较信号（这个对话好于那个对话）可能更加容易且便宜获得。
