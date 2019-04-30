@@ -160,5 +160,23 @@
 
 * Li et al., 2016b: 将说话人信息用embedding的方式表示，建模到对话模型中
 * Al-Rfou et al. 2016: 收集了包含说话人信息的大量对话数据，使用retrieval model建模这一问题，在选择回复R时，不只考虑输入I，还考虑说话人A，和对话历史C：p(R|I,A,C)；同时，通过一个辅助损失函数p(R|A)（描述用户是否会说这样的话），可以学到更好的speaker embedding 【待仔细看】
-* Luan et al. 2017: 在对话数据上使用seq2seq模型，在非对话数据上使用autoencoder模型，使用multi-task的方式学习，共享两个模块的decoder参数，这样有一个好处是，对于某个用户，即使不存在和这个用户有关的对话数据，也可生成合适的回复。（因为对于某个用户的对话数据可能是缺失的）【待看】
-* 文中没有，最近也有一些文章使用结构化或者半结构化的方式显示建模用户个性，像利用知识那样生成满足用户个性的对话。
+* Luan et al. 2017: 在对话数据上使用seq2seq模型，在非对话数据上使用autoencoder模型，使用multi-task的方式学习，共享两个模块的decoder参数。论文的出发点是：对话数据相比非对话数据是少的（类似机器翻译中的平行预料和非平行预料），对于特定用户的对话数据会更少，甚至某些用户可能没有对话数据，只有非对话数据（比如发出的Twitter post），本文可以在非对话数据上学习user embedding，通过共享解码器的方式，用到对话场景中。
+
+* 【文中没有】，最近也有一些文章使用结构化或者半结构化的方式显示建模用户个性，像利用知识那样生成满足用户个性的对话。 例如论文（Personalizing Dialogue Agents: I have a dog, do you have pets too?）
+
+##### 5.2.3 生成词重复问题
+这个问题在机器翻译和对话中都存在，在对话中可能更加严重。
+* Shao et al. 2017: 这篇论文的主要贡献有： 1. 在decoder中加入了解码器已生成内容的attention，和source attention 一起进行解码，这样希望可以避免生成重复的、矛盾的句子；2. 引入一种叫“target-glimpse model”的训练方式，在解码器端只解码定长的片段，这样可以一定程度避免内存溢出的问题，特别是target sentence很长时。3. “stochastic beam-search procedure with segment-by-segment reranking” 前面的随机beam search就是在beam search时，不是挑选概率最大的D个词，而是sample D个词出来，这样更容易产生多样性大一些的回复， segment-by-segment reranking有些类似MMI的意思，也是为了避免生成常见的评论。 target side attention一定程度减缓了重复生成词的问题。
+
+* 【文中没有】在机器翻译中，一些论文提出了coverage的概念，利用source side的attention分数，减少某些部分被反复attend到的情况，进而减少重复生成的问题，在chatbot中，应该也有作用。
+
+#### 5.3 Grounded Conversation Models
+大多数的e2e的聊天模型都没有与对话中的真实环境发生关系，因此目前一个比较流行的方向是将环境信息也加入到对话中来，目前比较常见的办法也是在编码阶段，不只编码对话历史，还编码一些环境信息，比如：说话人、听话人的信息（5.2.2中的工作）、文本的知识(Ghazvininejad et al., 2018)、用户或者agent的视觉环境(Das et al., 2017a; Mostafazadeh et al., 2017)、用户的情感(Huber et al., 2018;Winata et al., 2017; Xu et al., 2018)等
+
+* Visual Dialog(Das et al., 2017a)： 构建了一个visual dialog任务，基于一个给定的图片，进行一段一问一答的对话，任务是给定图片I，对话历史H，当前问题Qt, 给出回答。论文中对比了多种encoder: 1. Late Fusion (LF) Encoder: 将对话历史拼成一个长句子，用一个lstm编码； 2. HRE: 层次化的编码器，也可以引入attention； 3. Memory Net: 使用一个LSTM对各个H编码，然后放到memory中，然后使用Qt作为query计算memory的attention，得到context后，经过MLP得到编码结果
+
+* * 实验结果发现： MN > HRE > LF。 MN好于HRE还是有些意外的，可能是这个任务上各个问题之间的关系不是很大， HRE+A的效果提升并不明显。
+
+#### 5.4 Beyond Supervised Learning
+
+
