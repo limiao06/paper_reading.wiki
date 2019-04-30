@@ -178,5 +178,21 @@
 * * 实验结果发现： MN > HRE > LF。 MN好于HRE还是有些意外的，可能是这个任务上各个问题之间的关系不是很大， HRE+A的效果提升并不明显。
 
 #### 5.4 Beyond Supervised Learning
+在生成这种任务上，使用SL的方式有很多问题，比如训练测试过程不一致、优化目标不一致，特别在聊天任务上，评价目标都很难确定，引入RL是一个好的方法，但是这种方法的难点是如何定义reward。
 
+* Li et al. 2016c: 使用强化学习的方式进行模型学习，有趣的是reward的定义方式
 
+#### 5.5 Data
+
+本章介绍了在e2e conversation model领域的数据集和数据特点，数据集包括：Twitter, Reddit, OpenSubtitles, Ubuntu, Persona-Chat等
+
+#### 5.6 评估
+* 在机器翻译和摘要领域，评估就是一个历史悠久的老问题，在chat领域，也没有例外。chat领域也是用了MT和summary领域的BLEU这类的指标进行评估，但是这些指标是否合适是很值得讨论的。
+
+* BLEU sentence-level和corpus-level的区别是啥？这部分没看太懂
+
+* 一些机器学习得到的指标也是不太可靠的。
+
+#### 5.7 一些公开评测
+
+可以看看。
